@@ -1,23 +1,22 @@
 #!/usr/bin/env python3
-"""The Houseplant's Long Memory: one-line entry for make.fun.
+"""The Houseplant's Long Memory — make.fun entry.
 
-Writes exactly one sentence to /output/entry.txt with no trailing
-newline. The sealed gate is 1-200 characters, UTF-8.
-Bounty: https://make.fun/bounty/u-namduong-dev1809-the-houseplant-s-long-memory-8627eb47
+The entry program writes one sentence to /output/entry.txt.
+Gate (sealed): UTF-8, 1-200 characters, no trailing newline.
 """
 
-import sys
-from pathlib import Path
+import os
 
-LINE = "I dropped one leaf today. Just one. I have forty-three left, and a very long memory."
+LEAF_LINE = "I dropped one leaf today. Just one. I have forty-three left, and a very long memory."
+# 84 bytes, inside the sealed 1-200 character gate.
 
 
-def run() -> None:
-    destination = Path("/output") / "entry.txt"
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_bytes(LINE.encode("utf-8"))
-    sys.stdout.write(LINE + "\n")
+def main() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LEAF_LINE)
+    print(LEAF_LINE)
 
 
 if __name__ == "__main__":
-    run()
+    main()
